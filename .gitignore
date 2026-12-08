@@ -5,3 +5,10 @@ uploads/*
 !uploads/.gitkeep
 *.log
 .DS_Store
+
+# Firebase secrets
+*firebase-adminsdk*.json
+serviceAccountKey.json
+.env
+.env.*
+!.env.example
