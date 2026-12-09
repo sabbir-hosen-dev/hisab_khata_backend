@@ -70,6 +70,15 @@ export function createApp() {
     });
   });
 
+  app.get("/", (_req, res) => {
+    res.json({
+      ok: true,
+      service: "hisab-khata-backend",
+      message: "Hisab Khata API is running.",
+      health: "/api/health",
+      apiPrefix: "/api",
+    });
+  });
   app.use("/api/auth", authRoutes);
   app.use("/api/me", meRoutes);
   app.use("/api/accounts", accountRoutes);
