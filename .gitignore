@@ -1,4 +1,21 @@
+<<<<<<< HEAD
 node_modules
 .env
 serviceAccount*.json
 migration-report*.json
+=======
+node_modules/
+.env
+serviceAccountKey.json
+uploads/*
+!uploads/.gitkeep
+*.log
+.DS_Store
+
+# Firebase secrets
+*firebase-adminsdk*.json
+serviceAccountKey.json
+.env
+.env.*
+!.env.example
+>>>>>>> 4a7fe2f749bc46a38f53c90370ddb612b909401a

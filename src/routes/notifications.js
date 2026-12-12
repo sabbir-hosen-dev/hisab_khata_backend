@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Router } from 'express'
 import { z } from 'zod'
 import { col } from '../config/db.js'
@@ -30,3 +31,64 @@ r.post('/reminder', validate({ body: z.object({ reminderId: idStr, date: dateStr
 r.post('/:id/read', wrap(async (req, res) => { await col('notifications').updateOne({ _id: req.params.id, userId: req.user.uid }, { $set: { read: true } }); res.json({ ok: true }) }))
 r.delete('/:id', wrap(async (req, res) => { await col('notifications').deleteOne({ _id: req.params.id, userId: req.user.uid }); res.json({ ok: true }) }))
 export default r
+=======
+import { Router } from 'express';
+import { getDb } from '../config/db.js';
+import { requireAuth } from '../middleware/auth.js';
+import { toObjectId } from '../middleware/validate.js';
+
+const router = Router();
+router.use(requireAuth);
+
+router.get('/', async (req, res, next) => {
+  try {
+    const db = getDb();
+    const uid = req.user.uid;
+    const [items, unreadCount] = await Promise.all([
+      db.collection('notifications').find({ userId: uid }).sort({ createdAt: -1 }).limit(50).toArray(),
+      db.collection('notifications').countDocuments({ userId: uid, isRead: false }),
+    ]);
+    res.json({ ok: true, unreadCount, notifications: items });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch('/:id/read', async (req, res, next) => {
+  try {
+    const db = getDb();
+    const _id = toObjectId(req.params.id, 'নোটিফিকেশন ID');
+    await db
+      .collection('notifications')
+      .updateOne({ _id, userId: req.user.uid }, { $set: { isRead: true } });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/read-all', async (req, res, next) => {
+  try {
+    const db = getDb();
+    await db
+      .collection('notifications')
+      .updateMany({ userId: req.user.uid, isRead: false }, { $set: { isRead: true } });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/:id', async (req, res, next) => {
+  try {
+    const db = getDb();
+    const _id = toObjectId(req.params.id, 'নোটিফিকেশন ID');
+    await db.collection('notifications').deleteOne({ _id, userId: req.user.uid });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;
+>>>>>>> 4a7fe2f749bc46a38f53c90370ddb612b909401a

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # হিসাব খাতা — Backend (Node.js + Express + MongoDB)
 
 **MongoDB is the only database.** Firebase is used for **Authentication only**: every request carries a Firebase ID token, the API verifies it with the
@@ -70,6 +71,8 @@ account deletion needs a recent sign-in and an explicit confirmation word.
 
 
 
+=======
+>>>>>>> 4a7fe2f749bc46a38f53c90370ddb612b909401a
 # Hisab Khata Backend
 
 A REST API backend for **Hisab Khata**, built with Node.js, Express, MongoDB, and Firebase Authentication. It provides personal accounting, isolated personal ledgers (Hisab Kitab), group accounting, friends, planning, reports, notifications, custom values, and file uploads.

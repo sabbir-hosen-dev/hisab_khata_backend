@@ -1,5 +1,6 @@
 {
   "name": "hisab-khata-backend",
+<<<<<<< HEAD
   "version": "2.0.0",
   "private": true,
   "type": "module",
@@ -20,3 +21,30 @@
     "zod": "^3.23.8"
   }
 }
+=======
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hisab Khata REST API Backend (Node.js + Express + MongoDB + Firebase Auth)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/server.js && node --check src/app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "firebase-admin": "^13.0.2",
+    "helmet": "^8.0.0",
+    "mongodb": "^6.12.0",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}
+>>>>>>> 4a7fe2f749bc46a38f53c90370ddb612b909401a
