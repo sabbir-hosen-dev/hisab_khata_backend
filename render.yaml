@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: hisab-khata-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: MONGODB_DB, value: hisab_khata }
+      - { key: MONGO_USE_TRANSACTIONS, value: "true" }
+      - { key: CHECK_REVOKED, value: "true" }
+      - { key: MONGODB_URI, sync: false }
+      - { key: FIREBASE_SERVICE_ACCOUNT_BASE64, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
