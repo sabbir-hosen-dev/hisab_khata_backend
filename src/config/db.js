@@ -10,6 +10,7 @@ function getDb() {
   }
   return db;
 }
+// hi
 
 export async function connectDb() {
   try {
