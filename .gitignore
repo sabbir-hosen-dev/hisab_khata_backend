@@ -9,3 +9,5 @@ migration-report*.json
 firebase-base64.txt
 *firebase-adminsdk*.json
 node_modules/
+firebase-base64.txt
+*firebase-adminsdk*.json 

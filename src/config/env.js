@@ -1,9 +1,10 @@
+import fs from "node:fs";
 import "dotenv/config";
 const bool = (v, d) =>
   v === undefined || v === "" ? d : String(v).toLowerCase() === "true";
 export const env = {
-  port: Number(process.env.PORT || 8080),
   isProd: process.env.NODE_ENV === "production",
+  port: Number(process.env.PORT || 4000),
   corsOrigins: (process.env.CORS_ORIGINS || "http://localhost:5173")
     .split(",")
     .map((s) => s.trim().replace(/\/$/, ""))
@@ -21,12 +22,16 @@ export function assertEnv() {
   const hasFb =
     process.env.FIREBASE_SERVICE_ACCOUNT_BASE64 ||
     process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
+    fs.existsSync(
+      process.env.FIREBASE_SERVICE_ACCOUNT_FILE ||
+        "/etc/secrets/serviceAccount.json",
+    ) ||
     (process.env.FIREBASE_PROJECT_ID &&
       process.env.FIREBASE_CLIENT_EMAIL &&
       process.env.FIREBASE_PRIVATE_KEY);
   if (!hasFb)
     missing.push(
-      "FIREBASE_SERVICE_ACCOUNT_BASE64 (or JSON / PROJECT_ID+CLIENT_EMAIL+PRIVATE_KEY)",
+      "FIREBASE_SERVICE_ACCOUNT_BASE64 (or JSON / FILE / PROJECT_ID+CLIENT_EMAIL+PRIVATE_KEY)",
     );
   if (missing.length)
     throw new Error(`Missing environment variables: ${missing.join(", ")}`);
