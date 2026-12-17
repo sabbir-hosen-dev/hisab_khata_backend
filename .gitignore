@@ -1,0 +1,11 @@
+node_modules
+.env
+serviceAccount*.json
+migration-report*.json
+
+.env
+.env.*
+!.env.example
+firebase-base64.txt
+*firebase-adminsdk*.json
+node_modules/
